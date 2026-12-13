@@ -14,8 +14,7 @@ import { EmpresasService } from '../../servicios/empresas.service';
 //negocios
 import { Negocio } from '../../interfaces/negocio';
 import { NegociosService } from '../../servicios/negocios.service';
-//Google maps
-import { GoogleMapsModule } from '@angular/google-maps';
+import { MapaComponent, Coordenadas } from '../../mapa.component';
 import { passwordValidator } from '../../servicios/validar-contraseña.service'; // Asegúrate de importar tu validador
 
 @Component({
@@ -24,7 +23,7 @@ import { passwordValidator } from '../../servicios/validar-contraseña.service';
   imports: [MatFormFieldModule, MatInputModule, MatIconModule,
     MatSelectModule, CommonModule, MatButtonModule,
     ReactiveFormsModule,
-    GoogleMapsModule, TextFieldModule],
+    MapaComponent, TextFieldModule],
   templateUrl: './editar-cuenta.component.html',
   styleUrls: ['./editar-cuenta.component.scss']
 })
@@ -39,8 +38,8 @@ export class EditarCuentaComponent implements OnInit {
   imageUrl: string = '';
   imageQR: string = '';
 
-  selectedCoordinates: google.maps.LatLngLiteral = { lat: 0, lng: 0 }; 
-  center: google.maps.LatLngLiteral = { lat: 0, lng: 0 }; 
+  selectedCoordinates: Coordenadas = { lat: 0, lng: 0 };
+  center: Coordenadas = { lat: 0, lng: 0 };
   zoom = 18; 
 
   previousPassword: string | null = null;
@@ -105,11 +104,7 @@ export class EditarCuentaComponent implements OnInit {
     }
   }
 
-    seleccionarPunto(event: google.maps.MapMouseEvent) {
-      if (event.latLng) {
-        this.selectedCoordinates = event.latLng.toJSON();
-      }
-    }
+
 
     async cargarDatosUsuario(): Promise<void> {
       try {

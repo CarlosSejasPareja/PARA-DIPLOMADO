@@ -12,8 +12,7 @@
   import { EmpresasService } from '../../servicios/empresas.service';
   //negocios
   import { NegociosService } from '../../servicios/negocios.service';
-  //Google maps
-  import { GoogleMapsModule } from '@angular/google-maps';
+  import { MapaComponent, Coordenadas } from '../../mapa.component';
 
   import { passwordValidator } from '../../servicios/validar-contraseña.service';
 
@@ -22,7 +21,7 @@
     standalone: true,
     imports: [MatFormFieldModule, MatInputModule, FormsModule, CommonModule,
       MatSelectModule, ReactiveFormsModule, MatIconModule, 
-      RouterLink, RouterLinkActive, MatButtonModule, GoogleMapsModule],
+      RouterLink, RouterLinkActive, MatButtonModule, MapaComponent],
     templateUrl: './registrarse.component.html',
     styleUrl: './registrarse.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush,
@@ -30,9 +29,9 @@
 
   export class RegistrarseComponent{
     //Coordenadas en el mapa 
-    center: google.maps.LatLngLiteral = { lat: -17.399945139000618, lng: -66.15775054829115 };
+    center: Coordenadas = { lat: -17.399945139000618, lng: -66.15775054829115 };
     zoom = 15;
-    selectedCoordinates: google.maps.LatLngLiteral = { lat: 0, lng: 0 }; 
+    selectedCoordinates: Coordenadas = { lat: 0, lng: 0 };
 
     readonly email = new FormControl('', [Validators.required, Validators.email]);
     readonly nombre = new FormControl('', [Validators.required]);
@@ -197,9 +196,5 @@
       }
     }
 
-    seleccionarPunto(event: google.maps.MapMouseEvent) {
-      if (event.latLng) {
-        this.selectedCoordinates = event.latLng.toJSON();
-      }
-    }
+
   }

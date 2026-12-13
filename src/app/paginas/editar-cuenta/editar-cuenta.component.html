@@ -83,15 +83,7 @@
       </mat-form-field>
 
     <div class="form-2-fields" id="coords">
-        <div>
-        <google-map 
-            [height]="'450px'"
-            [width]="'250px'"
-            [center]="center"
-            [zoom]="zoom"
-            (mapClick)="seleccionarPunto($event)">
-        </google-map>     
-        </div>
+        <app-mapa [center]="center" [zoom]="zoom" [editable]="true" [punto]="selectedCoordinates" (seleccionar)="selectedCoordinates = $event"></app-mapa>
         <!-- Mostrar coordenadas seleccionadas -->
         <div>
             <p>Latitud: {{ selectedCoordinates.lat }}</p>

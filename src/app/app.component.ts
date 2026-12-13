@@ -5,13 +5,12 @@ import { MatButtonModule } from '@angular/material/button';
 import { CarritoService } from './servicios/carrito.service';
 import { AutenticacionService } from './servicios/auth.service';
 import { CommonModule } from '@angular/common';
-import { GoogleMapsModule } from '@angular/google-maps';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, RouterOutlet, MatButtonModule, MatMenuModule, GoogleMapsModule, CommonModule],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, MatButtonModule, MatMenuModule, CommonModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })

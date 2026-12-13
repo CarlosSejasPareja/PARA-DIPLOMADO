@@ -20,18 +20,7 @@
         <a href="{{linkQR}}" target="_blank"><qrcode [qrdata]="linkQR" [width]="250" errorCorrectionLevel="M"></qrcode></a>
       </div>
       <div>
-        <google-map 
-          [height]="'400px'"
-          [width]="'250px'"
-          [center]="center"
-          [zoom]="zoom">
-          
-          <map-circle 
-            [center]="center" 
-            [options]="circleOptions">
-          </map-circle>
-      
-        </google-map>     
+        <app-mapa [center]="center" [zoom]="zoom"></app-mapa>
       </div>
     </div>
   </div>

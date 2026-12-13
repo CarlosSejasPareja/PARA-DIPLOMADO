@@ -82,15 +82,7 @@
     <!-- div coordenadas-->
     <h4>Selecciona tu ubicación:</h4>
     <div class="form-2-fields" id="coords">
-        <div class="map-container">
-        <google-map 
-            [height]="'450px'"
-            [width]="'200px'"
-            [center]="center"
-            [zoom]="zoom"
-            (mapClick)="seleccionarPunto($event)">
-        </google-map>     
-        </div>
+        <app-mapa [center]="center" [zoom]="zoom" [editable]="true" [punto]="selectedCoordinates" (seleccionar)="selectedCoordinates = $event"></app-mapa>
         <!-- Mostrar coordenadas seleccionadas -->
         <div>
             <p>Latitud: {{ selectedCoordinates.lat }}</p>
